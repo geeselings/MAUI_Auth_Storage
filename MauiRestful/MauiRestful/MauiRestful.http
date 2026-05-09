@@ -1,0 +1,6 @@
+@MauiRestful_HostAddress = http://localhost:5291
+
+GET {{MauiRestful_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

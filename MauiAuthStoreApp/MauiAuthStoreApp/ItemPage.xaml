@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAuthStoreApp.Models"
+             x:Class="MauiAuthStoreApp.ItemPage"
+             Title="ItemPage">
+    <VerticalStackLayout>
+        <Label
+            Text="Samantha Mowery"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level2" />
+
+        <Label
+            Text="Please provide the following information:"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Label
+                Text="Item ID: "
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level2"
+                Grid.Column="0"
+                Grid.Row="0" />
+
+            <Entry
+                x:Name="txtItemId"
+                Placeholder="Item ID"
+                Grid.Column="1"
+                Grid.Row="0" />
+
+            <Label
+                Text="Item Name"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level2"
+                Grid.Column="0"
+                Grid.Row="1" />
+
+            <Entry
+                x:Name="txtItemName"
+                Placeholder="Item Name"
+                Grid.Column="1"
+                Grid.Row="1" />
+
+            <Label
+                Text="Description:"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level2"
+                Grid.Column="0"
+                Grid.Row="2" />
+
+            <Entry
+                x:Name="txtItemDesc"
+                Placeholder="Item Description"
+                Grid.Column="1"
+                Grid.Row="2" />
+        </Grid>
+
+        <Button
+            x:Name="btnSave"
+            Text="Save Item"
+            Clicked="OnSaveClicked"
+            HorizontalOptions="Center" />
+
+        <CollectionView
+            VerticalOptions="Fill"
+            ItemsSource="{Binding Items}"
+            SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Item">
+                    <Grid
+                Padding="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Label
+                            Text="{Binding ItemId}"
+                            VerticalTextAlignment="Center"
+                            Grid.Column="0"/>
+                        <Label
+                            Text="{Binding Name}"
+                            VerticalTextAlignment="Center"
+                            Grid.Column="1" />
+                        <Label
+                            Text="{Binding Desc}"
+                            VerticalTextAlignment="Center"
+                            Grid.Column="2" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
